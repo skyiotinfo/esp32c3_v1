@@ -19,6 +19,7 @@
 #define OT_SENSOR_PIN  7
 #define BUTTON_PIN     9   // active-LOW with INPUT_PULLUP; manual motor on/off
 #define BUTTON_DEBOUNCE_MS 200
+#define DOOR_SENSOR_PIN  3
 
 // Dedicated BLE-provisioning trigger button — deliberately a DIFFERENT pin
 // from BUTTON_PIN. GPIO9 (BUTTON_PIN, also the board's silkscreened "BOOT"
@@ -35,10 +36,10 @@
 // DEVICE_ID must be unique per physical unit and must match the device_id
 // row the mobile app creates via claim_device_direct() when the user scans
 // and provisions this board over BLE (BLE advertises "PumpCtrl-<DEVICE_ID>").
-#define DEVICE_ID              1001
+#define DEVICE_ID              1011
 #define FIRMWARE_VERSION       "4.0.0-esp32c3"
 
-#define BLE_DEVICE_NAME        "PumpCtrl-1001"   // keep in sync with DEVICE_ID above
+#define BLE_DEVICE_NAME        "PumpCtrl-1011"   // keep in sync with DEVICE_ID above
 #define BLE_SERVICE_UUID       "12345678-1234-1234-1234-1234567890ab"
 #define BLE_CHAR_UUID          "abcd1234-ab12-ab12-ab12-abcdef123456"
 
@@ -48,8 +49,8 @@
 // on WiFi (and can time-sync, be reached, etc.) before the end customer ever
 // runs BLE provisioning. The moment real BLE provisioning succeeds, the
 // app-supplied SSID/password overwrite these in NVS and take over for good.
-#define DEFAULT_WIFI_SSID      "anupam"
-#define DEFAULT_WIFI_PASS      "12345678"
+#define DEFAULT_WIFI_SSID      "Airtel_9764005401"
+#define DEFAULT_WIFI_PASS      "air46403"
 
 // ─────────────────────────── DEFAULT SUPABASE PROJECT ──────────────────────
 // These are only *defaults* seeded into NVS the first time the device boots
