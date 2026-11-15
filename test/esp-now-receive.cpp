@@ -99,6 +99,7 @@ void setup() {
 
   WiFi.mode(WIFI_STA);
   WiFi.channel(1);
+  esp_wifi_set_max_tx_power(80);
 
 #if ESP_IDF_VERSION_MAJOR < 5
   wifi_promiscuous_filter_t filter = {};
