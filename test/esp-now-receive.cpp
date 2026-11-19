@@ -4,10 +4,14 @@
 #include <esp_idf_version.h>
 #include <esp_wifi.h>
 
-typedef struct struct_message {
-  int id;
-  int counter;
-  char message[32];
+typedef struct __attribute__((packed))
+{
+    int node_id;
+    int sensor_state;
+    int mt_state;
+    int packet_type;
+    int timeout;
+    int sender_node_id; // <-- ADDED: To track who sent the current transmission over the air
 } struct_message;
 
 struct_message myData;
@@ -53,7 +57,6 @@ void handleReceivedPacket(const uint8_t *sourceAddress, const uint8_t *incomingD
   }
 
   memcpy(&myData, incomingData, sizeof(myData));
-  myData.message[sizeof(myData.message) - 1] = '\0';
 
   Serial.println(F("----------------------------------"));
   Serial.print(F("Received from MAC: "));
@@ -63,8 +66,12 @@ void handleReceivedPacket(const uint8_t *sourceAddress, const uint8_t *incomingD
     if (i < ESP_NOW_ETH_ALEN - 1) Serial.print(':');
   }
   Serial.println();
-  Serial.printf("Counter: %d\n", myData.counter);
-  Serial.printf("Message: %s\n", myData.message);
+  Serial.printf("Node ID: %d\n", myData.node_id);
+  Serial.printf("Sensor state: %d\n", myData.sensor_state);
+  Serial.printf("MT state: %d\n", myData.mt_state);
+  Serial.printf("Packet type: %d\n", myData.packet_type);
+  Serial.printf("Timeout: %d\n", myData.timeout);
+  Serial.printf("Sender node ID: %d\n", myData.sender_node_id);
 
   if (hasRssi) {
     Serial.printf("RSSI (Signal Strength): %d dBm\n", rssi);
